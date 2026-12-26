@@ -1,12 +1,491 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Our Birthday Date — Live</title><style>body{margin:0;background:radial-gradient(ellipse at top,#49203e,#100b19 70%);color:#fff1e8;font:17px system-ui;min-height:100vh;text-align:center}main{max-width:460px;margin:auto;padding:40px 20px}h1{font:italic 44px Georgia}button,input{font:inherit;padding:14px;border-radius:20px;border:1px solid #b77a98;margin:6px;background:#321d36;color:white}button{cursor:pointer}#cake{font-size:100px;margin:25px}#moment{min-height:60px;color:#e8c78d}small{color:#e5b8ce}#room[hidden]{display:none}</style><main><small>27 DECEMBER · MIDNIGHT EDITION</small><h1>Miles apart, never in heart.</h1><p id="status">Create a private birthday room or open an invitation.</p><button id="create">Create birthday room</button><section id="room" hidden><button id="share">Copy invitation link</button><div id="cake">🎂</div><p id="moment">Tonight is ours.</p><button data-action="wish">Make a wish</button><button data-action="blow">Blow candles</button><button data-action="cut">Cut cake</button><button data-action="hug">Virtual hug</button><button data-action="heart">Send heartbeat</button><button data-action="reset">Restart cake</button><p id="people"></p></section></main><script type="module">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Birthday Date — Midnight Edition</title>
+<meta name="claude:search" content="A virtual birthday party for a couple to share on a video call. Light and blow out candles, cut a slice of cake, hear the birthday tune and play three couple games. A warm plum-night design with a pink cake and confetti.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#120a18;--card:#ffffff0c;--ink:#fbf3f0;--mut:#b9a6bd;--pink:#ff8fb1;--gold:#f0c97c}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(90% 55% at 50% 12%,#4a1f4f,var(--bg) 75%) fixed var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:460px;margin:auto;padding:20px 16px 48px}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15}
+section{background:var(--card);border:1px solid #ffffff17;border-radius:24px;padding:22px 18px;margin-top:16px;backdrop-filter:blur(12px)}
+button{font:600 15px 'DM Sans',system-ui,sans-serif;border:0;border-radius:99px;padding:12px 18px;background:linear-gradient(135deg,#ffa5c0,#f36f9c);color:#2b0718;cursor:pointer;margin:5px 3px;touch-action:manipulation}
+button.alt{background:#ffffff0a;color:var(--ink);border:1px solid #ffffff30}
+button:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root{--bg:#100b19;--ink:#fff1e8;--mut:#cbb9cd;--pink:#ef9bb7;--gold:#e8c78d}body{background:radial-gradient(ellipse at 50% 0%,#38203f 0%,#100b19 60%) fixed;line-height:1.65}main{position:relative;max-width:520px;padding:32px 20px 50px}#nightSky{position:fixed;inset:0;pointer-events:none;overflow:hidden}#nightSky i{position:absolute;background:#ffe4b7;border-radius:50%;box-shadow:0 0 8px #ffdfad;animation:glimmer 4s infinite alternate}@keyframes glimmer{to{opacity:.12}}#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 25%,#432744,#130d20 62%,#0a0811);padding:24px;overflow:auto}#intro[hidden]{display:none}.intro-inner{max-width:420px;width:100%;animation:arrive 1.3s both}.intro-inner h1{font-size:clamp(2.6rem,10vw,4rem);letter-spacing:-.055em;line-height:1.03;margin:24px 0}.intro-inner h1 em{font-weight:400}.intro-inner p:not(.eyebrow){color:var(--mut);font-size:1.02rem}.eyebrow,.chapter{font-size:.65rem;letter-spacing:.19em;color:var(--gold);font-weight:600}.moon{width:110px;height:110px;border-radius:50%;margin:0 auto 30px;background:radial-gradient(circle at 34% 30%,#fff8dd,#e9c9a2 58%,#a77483);box-shadow:0 0 70px #e8c78d55,inset -13px -10px 25px #79526b55;position:relative}.moon:after{content:'✦';position:absolute;right:-35px;top:12px;color:#ffe8b5;font-size:22px}.intro-inner button{display:block;margin:32px auto 18px;width:100%;max-width:300px;padding:17px}.intro-inner button span{margin-left:18px}.intro-inner small,footer{color:#b8a3bc;font-size:.7rem;letter-spacing:.1em}section{background:linear-gradient(150deg,#ffffff0d,#ffffff04);border:1px solid #e8c78d24;box-shadow:0 18px 50px #0003;padding:26px 20px;margin-top:24px;border-radius:26px}h2{font-size:1.8rem;margin-bottom:10px}.chapter{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;text-align:left}.chapter span:last-child{font-size:1rem}.stage{border-radius:32px;background:radial-gradient(ellipse at 50% 65%,#a6546b25,transparent 65%);margin-top:18px}button{background:linear-gradient(115deg,#f9c0cf,#df89a8);box-shadow:0 5px 18px #0002;transition:transform .2s}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #e8c78d;outline-offset:3px}#hold{box-shadow:0 0 45px #ed8bad44}#hold:active{box-shadow:0 0 70px #ed8bad99}.final-heart{font-size:5rem;color:#f3a9c2;text-shadow:0 0 35px #e98bb6;line-height:1.2}#finale p{color:var(--mut);margin:12px 0}#hugMessage{min-height:1.5em}footer{margin-top:36px;line-height:2}#intro .intro-inner{position:relative}@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.nogl .hint:after{content:'Tap the button to celebrate with the illustrated cake.'}.fallbackcake{font-size:7rem;padding:32px 0;line-height:1.2}.fallbackcake small{display:block;font-size:.85rem;color:var(--gold)}#big{z-index:25}.hugging{animation:hugpulse 1s 3}@keyframes hugpulse{50%{transform:scale(1.2);text-shadow:0 0 60px #ff8fb1}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div id="nightSky" aria-hidden="true"></div>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle"><div class="intro-inner"><div class="moon" aria-hidden="true"></div><p class="eyebrow">27 DECEMBER 2026 · A NIGHT FOR US</p><h1 id="introTitle">Miles apart,<br><em>never in heart.</em></h1><p>Tonight, distance doesn't exist.<br>It's just you and me.</p><button id="begin">Begin our night <span>→</span></button><small>Made for two hearts, wherever they are.</small></div></div>
+<main inert>
+<style>
+header p.k{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:600}
+h1{font-size:2.2rem;margin-top:8px;background:linear-gradient(100deg,#fff 30%,#ffc2d6 60%,#f0c97c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.names{display:flex;gap:8px;margin-top:14px}
+.names input{flex:1;min-width:0;background:#ffffff0d;border:1px solid #ffffff22;border-radius:14px;color:var(--ink);padding:11px;font:inherit;text-align:center}
+#count{display:inline-block;color:var(--gold);font-weight:600;font-size:.85rem;margin-top:12px;border:1px solid #f0c97c44;border-radius:99px;padding:5px 14px}
+</style>
+<header>
+<p class="k">A long-distance celebration</p>
+<h1 id="title">Happy Birthday</h1>
+<p style="color:var(--mut)">Miles apart, one cake</p>
+<div class="names">
+<input id="me" placeholder="Your name" aria-label="Your name" maxlength="20">
+<input id="her" placeholder="Her name" aria-label="Her name" maxlength="20">
+</div>
+<p id="count"></p>
+</header>
+<style>
+details{margin-top:14px;border:1px dashed #f0c97c66;border-radius:18px;padding:12px;font-size:.9rem}
+summary{cursor:pointer;color:var(--gold);font-weight:600}
+details label{display:block;text-align:left;margin-top:12px;color:var(--mut)}
+details textarea,details input{display:block;width:100%;margin-top:4px;background:#ffffff0d;border:1px solid #ffffff22;border-radius:12px;color:var(--ink);padding:10px;font:inherit;color-scheme:dark}
+</style>
+<details>
+<summary>Personalize our night (before the call)</summary>
+<label>Reasons you love her, one per line<textarea id="reasons" rows="6">Your smile, even on a blurry video call
+The way you say my name
+You stay close, even from far away
+You make ordinary days feel special
+With you, I can be fully myself</textarea></label>
+<label>Your letter to her<textarea id="hermsg0" rows="6">It is my birthday, but the best gift I have is you. Thank you for every late call, every good morning text and all your patience with this distance. I may not be able to hold your hand tonight, but you are the first person I want beside me. I cannot wait for the day we cut a real cake together.</textarea></label>
+</details>
+
+<style>
+.stage{margin:8px -16px 0;position:relative}
+#cake{display:block;width:100%;height:min(94vw,440px);touch-action:pan-y;cursor:grab}
+.hint{color:var(--mut);font-size:.75rem}
+.nogl #cake{display:none}.nogl .hint{font-size:0}.nogl .hint:after{content:"3D is not supported on this phone 🎂";font-size:1rem}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.dots i{width:28px;height:4px;border-radius:9px;background:#ffffff22}.dots i.on{background:var(--gold)}
+#step{color:var(--mut);min-height:1.5em;font-size:.9rem}
+#main{width:100%;padding:16px;font-size:1rem;margin:10px 0 4px;box-shadow:0 10px 30px #f36f9c40}
+section{scroll-margin-top:12px}
+.bond{position:relative;height:46px;margin-top:16px;--n:0}
+.bond b{position:absolute;top:2px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:600 .9rem Fraunces,Georgia,serif;transition:left 1.2s,right 1.2s;z-index:1}
+#b1{left:calc(var(--n)*(50% - 34px));background:linear-gradient(135deg,#a9d5ff,#c4a2ff);color:#1b0d2b}
+#b2{right:calc(var(--n)*(50% - 34px));background:linear-gradient(135deg,#ffc0d3,#f36f9c);color:#2b0718}
+.bond i{position:absolute;top:22px;left:calc(var(--n)*(50% - 34px) + 48px);right:calc(var(--n)*(50% - 34px) + 48px);border-top:2px dashed #f0c97c99;transition:left 1.2s,right 1.2s}
+.bond.met:after{content:"💞";position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:1.3rem;z-index:2}
+#bondtxt{color:var(--gold);font:600 1rem Fraunces,Georgia,serif;margin-top:2px}
+#cuthint{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;background:#000000b3;border:1px solid #f0c97c88;color:var(--gold);border-radius:99px;padding:7px 16px;font-weight:600;font-size:.9rem;pointer-events:none}
+#cuthint[hidden]{display:none}
+.lan{position:absolute;bottom:32%;width:40px;height:52px;border-radius:46% 46% 30% 30%;background:radial-gradient(circle at 50% 80%,#fff6cf,#ffb84d 55%,#e4603c);box-shadow:0 0 28px 6px #ff9d3c80;animation:rise 6.5s ease-out forwards;pointer-events:none;z-index:2}
+.lan span{position:absolute;top:56px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 1.15rem 'Dancing Script',cursive;color:var(--gold)}
+.lan.a{left:16%;--x:64px}.lan.b{right:16%;--x:-64px}
+@keyframes rise{0%{opacity:0;transform:translateY(40px) scale(.6)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),-240px) scale(.9)}}
+</style>
+<div class="chapter"><span>01 / THE CELEBRATION</span><span>✦</span></div><div class="bond" id="bond"><b id="b1">Me</b><i></i><b id="b2">Her</b></div>
+<p id="bondtxt">Miles apart</p>
+<div class="stage" id="stage"><canvas id="cake" aria-label="3D birthday cake"></canvas><p id="cuthint" hidden></p><p class="hint" id="hint">Swipe the cake to turn it</p></div>
+<div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<button id="main"></button>
+<p id="step" aria-live="polite"></p>
+<button id="song" class="alt">♪ Birthday tune</button>
+<button id="again" class="alt">↺ Restart</button>
+<style>
+#hold{width:150px;height:150px;border-radius:50%;padding:0;margin:14px auto;display:block;font-size:3.4rem;color:#fff;background:radial-gradient(circle,#3d1c49 58%,transparent 60%),conic-gradient(#ff8fb1 calc(var(--p,0)*1%),#ffffff1c 0);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#holdmsg{min-height:3em}
+#sky{position:relative;height:230px;margin-top:12px;border-radius:18px;background:radial-gradient(ellipse at 50% 110%,#3b2a6b,#0c0920 70%)}
+#sky button{position:absolute;margin:0;padding:6px 10px;background:none;color:#fff3c4;font-size:2rem;transform:translate(-50%,-50%);text-shadow:0 0 14px #ffd86b;animation:tw 1.8s infinite alternate}
+#sky button.seen{color:#ff8fb1;text-shadow:0 0 18px #ff5f95;animation:none}
+@keyframes tw{to{opacity:.45}}
+#reason{font:600 1.15rem/1.4 Fraunces,Georgia,serif;min-height:4.2em;margin-top:12px;display:flex;align-items:center;justify-content:center}
+#meetmsg{color:var(--gold);font-weight:600;margin-top:10px}
+</style>
+<section id="sec-hold"><div class="chapter"><span>02 / THE CONNECTION</span><span>✦</span></div>
+<h2>Close the distance</h2>
+<p style="color:var(--mut)">During your call, hold the heart together on your own screens. This is a shared ritual, not a live connection.</p>
+<button id="hold" aria-label="Hold the heart">♥</button>
+<p id="holdmsg" aria-live="polite">Hold for 5 seconds, looking at each other</p>
+</section>
+<section id="sec-stars"><div class="chapter"><span>03 / THE LITTLE THINGS</span><span>✦</span></div>
+<h2>Why I love you</h2>
+<p style="color:var(--mut)">Let her choose a star</p>
+<div id="sky"></div>
+<p id="reason" aria-live="polite"></p>
+<button id="openher" disabled>💌 One more thing for you</button>
+</section>
+
+<style>
+#keep input,#keep textarea{display:block;width:100%;margin-top:10px;background:#ffffff0d;border:1px solid #ffffff30;border-radius:14px;color:var(--ink);padding:12px;font:inherit;color-scheme:dark;resize:vertical}
+#keep label{display:block;text-align:left;color:var(--mut);font-size:.85rem;margin-top:12px}
+#keep label input{margin-top:4px}
+#make{width:100%;margin-top:14px}
+#card{display:block;width:100%;border-radius:16px;margin:14px 0 6px;box-shadow:0 20px 50px #000a}
+#card[hidden]{display:none}
+#saved,#meetmsg{color:var(--gold);font-weight:600;margin-top:8px}
+#memtitle{font-family:Fraunces,Georgia,serif;margin-top:18px}
+.mem{text-align:left;border-top:1px solid #ffffff1f;padding-top:12px;margin-top:12px;font-size:.9rem}
+.mem .d{color:var(--gold);font-weight:600}.mem .n{font:700 1.35rem 'Dancing Script',cursive}
+</style>
+<section id="keep"><div class="chapter"><span>04 / THE KEEPSAKE</span><span>✦</span></div>
+<h2>Keep this night 📸</h2>
+<p style="color:var(--mut)">Type what she wishes you, then save your memory card.</p>
+<input id="herwish" maxlength="120" placeholder="Her wish for you" aria-label="Her wish for you">
+<textarea id="promise" rows="2" maxlength="120" placeholder="Our promise: when we meet, we will..." aria-label="Our promise"></textarea>
+<label>Next time we meet (optional)<input type="date" id="meet"></label>
+<p id="meetmsg"></p>
+<button id="make">Save our memory</button>
+<p id="saved" aria-live="polite"></p>
+<img id="card" alt="Our birthday memory card" hidden>
+<button id="dl" class="alt" hidden>⬇ Save card to phone</button>
+<h3 id="memtitle" hidden>Our memories</h3>
+<div id="memories"></div>
+</section>
+
+<style>
+.tabs button{padding:9px 13px}
+#q{font:600 1.3rem/1.35 Fraunces,Georgia,serif;min-height:5.4em;display:flex;align-items:center;justify-content:center;padding:8px}
+#score{color:var(--gold);font-weight:600}
+</style>
+<section>
+<div class="chapter"><span>05 / JUST US</span><span>✦</span></div><h2>Play together</h2>
+<div class="tabs">
+<button data-g="know">Know me?</button><button data-g="this" class="alt">This or that</button><button data-g="td" class="alt">Truth or dare</button>
+</div>
+<p id="how" style="color:var(--mut)"></p>
+<p id="q"></p>
+<div id="btns"></div>
+<p id="score"></p>
+</section>
+
+<style>
+.fall{position:fixed;top:-30px;border-radius:2px;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<section id="finale"><div class="chapter"><span>06 / UNTIL WE MEET</span><span>✦</span></div><div class="final-heart">♡</div><h2>My favorite gift is you.</h2><p>One day, there will be no screen between us. Until then, every little moment counts.</p><button id="hug">Send a virtual hug</button><p id="hugMessage" aria-live="polite"></p><button id="replay" class="alt">Relive the night</button></section><footer>OUR BIRTHDAY DATE · MIDNIGHT EDITION<br>27.12.2026</footer></main>
+<style>
+#big{position:fixed;inset:0;display:grid;place-items:center;background:#0b0410e0;z-index:8;pointer-events:none;padding:20px;text-align:center}
+#big[hidden]{display:none}
+#big b{font:600 7rem/1.1 Fraunces,Georgia,serif;color:var(--gold)}
+#big.hb b{font-size:3.2rem}
+</style>
+<div id="big" hidden><b></b></div>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
+<style>
+dialog{border:0;background:transparent;color:#4a2b32;width:min(94vw,420px);max-height:96dvh;margin:auto;padding:8px;text-align:center;overflow-x:hidden}
+dialog::backdrop{background:#0b0410e6;backdrop-filter:blur(8px)}
+.env{position:relative;height:250px;margin:60px 0;border-radius:14px;background:linear-gradient(160deg,#f7e6d3,#e6c9ae);box-shadow:0 30px 60px #000a}
+.env:before{content:"";position:absolute;inset:0;background:#d9b597;clip-path:polygon(0 0,50% 62%,100% 0)}
+.env:after{content:"A wish for you";position:absolute;bottom:18px;left:0;right:0;font:700 1.5rem 'Dancing Script',cursive;color:#7a4a50}
+.seal{position:absolute;z-index:1;left:50%;top:62%;transform:translate(-50%,-50%);width:82px;height:82px;margin:0;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4475f,#7c0f2a 70%);color:#ffe3b0;font-size:2rem;box-shadow:0 6px 14px #0006,inset 0 0 0 6px #ffffff18;animation:beat 1.4s infinite}
+@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.08)}}
+.letter{display:none;padding:10px;border-radius:12px;background:#fdf6ea;box-shadow:0 30px 70px #000b;animation:up .9s cubic-bezier(.2,.9,.25,1) both}
+@keyframes up{from{opacity:0;transform:translateY(120px) rotateX(55deg) scale(.85)}}
+.inner{border:1.5px solid #c39a4e;outline:1px solid #c39a4e;outline-offset:-6px;border-radius:8px;padding:28px 20px}
+.letter h2{font:700 2.5rem/1.1 'Dancing Script',cursive;color:#a8324f}
+#dear,#herdear{font:600 1.15rem Fraunces,Georgia,serif;margin:14px 0 8px}
+#msg,#hermsg{display:block;width:100%;border:0;background:transparent;color:inherit;resize:none;text-align:center;font:400 1rem/1.7 Fraunces,Georgia,serif;overflow:hidden}
+.sign{font:700 1.4rem 'Dancing Script',cursive;color:#8a6424;margin-top:12px}
+.open .env,.open .wait{display:none}.open .letter{display:block}
+.wait{color:#fbf3f0}
+.close{background:#ffffff18;color:#fbf3f0;margin-top:14px}
+</style>
+<dialog id="note" aria-label="Birthday note">
+<div class="env"><button id="seal" class="seal" aria-label="Open the note">♥</button></div>
+<p class="wait">Tap the seal to open</p>
+<div class="letter"><div class="inner">
+<h2>Happy Birthday</h2>
+<p id="dear"></p>
+<textarea id="msg" rows="8" aria-label="Birthday wish">Today the world got someone truly special. May this year bring you good health, big success and countless reasons to smile. May every dream you are working for come a little closer. Distance may keep two people apart, but it cannot make this day any less warm. Here is to you, and to the day this cake is cut side by side.</textarea>
+<p class="sign">With love, across every mile</p>
+</div></div>
+<button id="close" class="close">Close</button>
+</dialog>
+<style>.env.her:after{content:"Only for you"}</style>
+<dialog id="hernote" aria-label="Letter for her">
+<div class="env her"><button id="herseal" class="seal" aria-label="Open the letter">♥</button></div>
+<p class="wait">Tap the seal to open</p>
+<div class="letter"><div class="inner">
+<h2>For You</h2>
+<p id="herdear"></p>
+<p id="hermsg" style="font:400 1rem/1.7 Fraunces,Georgia,serif;white-space:pre-wrap"></p>
+<p class="sign" id="hersign"></p>
+</div></div>
+<button id="herclose" class="close">Close</button>
+</dialog>
+
+<script>
+const Cake=(()=>{
+const cv=document.getElementById('cake'),gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});
+if(!gl){cv.parentNode.classList.add('nogl');const f=document.createElement('div');f.className='fallbackcake';f.textContent='🎂';cv.after(f);return{go:null,light(){f.textContent='🎂✨'},blow(){f.textContent='🎂'},arm(i,a,b){this.go=()=>{this.go=null;a();b()}},auto(){this.go&&this.go()},openSlice(d){f.textContent='🍰';d()},feed(d){f.textContent='💗';d()},snap:()=>null,reset(){this.go=null;f.textContent='🎂'}}}
+const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);return p};
+const P=prog(`attribute vec3 p,n,c;uniform mat4 V,M;varying vec3 wp,wn,col,op;void main(){vec4 w=M*vec4(p,1.);wp=w.xyz;wn=mat3(M)*n;col=c;op=p;gl_Position=V*w;}`,
+`precision mediump float;varying vec3 wp,wn,col,op;uniform vec3 eye,L[3];uniform float lit,spec,shine,kind,alpha;
+float h(vec3 q){return fract(sin(dot(q,vec3(12.98,78.23,37.72)))*43758.55);}
+float ns(vec3 q){vec3 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){vec3 N=normalize(wn),E=normalize(eye-wp);if(dot(N,E)<0.)N=-N;vec3 a=pow(col,vec3(2.2));
+if(kind==1.){float g=ns(op*38.)*.6+ns(op*90.)*.4;a*=.55+g*.95;}
+if(kind==2.){a=mix(a,vec3(.8,.5,.08),step(.74,ns(op*34.))*.85);}
+if(kind==3.){a*=.93+ns(op*26.)*.14;}
+float dim=1.-lit*.62;vec3 K=normalize(vec3(-.5,.9,.6)),R=normalize(vec3(.8,.3,-.6));
+vec3 c=a*(mix(vec3(.16,.09,.14),vec3(.55,.5,.56),N.y*.5+.5)+max(dot(N,K),0.)*vec3(.85,.78,.72))*dim;
+c+=vec3(.5,.2,.45)*pow(1.-max(dot(N,E),0.),3.)*max(dot(N,R),0.)*.8;
+c+=vec3(1.,.93,.88)*pow(max(dot(N,normalize(K+E)),0.),shine)*spec*dim;
+for(int i=0;i<3;i++){vec3 d=L[i]-wp;float r=length(d);vec3 l=d/r;float f=lit/(1.+r*r*1.6);c+=vec3(1.,.55,.18)*f*(a*max(dot(N,l)*.8+.2,0.)*1.3+pow(max(dot(N,normalize(l+E)),0.),shine)*spec);}
+c=c/(1.+c*.18)*1.12;gl_FragColor=vec4(pow(c,vec3(1./2.2))*alpha,alpha);}`);
+const F=prog(`attribute vec2 q;uniform mat4 V;uniform vec3 at,rt,up;uniform vec2 s;varying vec2 u;void main(){u=q;gl_Position=V*vec4(at+rt*q.x*s.x+up*q.y*s.y,1.);}`,
+`precision mediump float;varying vec2 u;uniform float k,a,t;void main(){
+if(k==0.){vec2 p=u;p.x+=sin(t*9.+p.y*4.)*.08*(p.y+1.);float w=.62*sqrt(max(0.,1.-pow((p.y+.35)/(p.y>-.35?1.3:.6),2.)));float m=smoothstep(w,w*.35,abs(p.x))*step(.02,w);
+vec3 c=mix(vec3(1.,.45,.05),vec3(1.,.95,.7),smoothstep(w*.75,0.,abs(p.x))*smoothstep(.6,-.4,p.y));c=mix(vec3(.2,.3,1.),c,smoothstep(-.95,-.55,p.y));gl_FragColor=vec4(c,1.)*m*a;}
+else{float m=pow(max(0.,1.-length(u)),2.);gl_FragColor=k==1.?vec4(1.,.55,.15,0.)*m*a*.55:vec4(.75,.72,.78,1.)*m*a*.35;}}`);
+const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const rgb=h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255);
+const TAU=Math.PI*2,A0=.12,A1=.82;
+// revolve a profile of [r,y] points; mod may reshape each vertex
+function lathe(out,prof,col,{a0=0,a1=TAU,seg=64,mod,at=[0,0,0]}={}){const G=[];
+for(let j=0;j<prof.length;j++){G[j]=[];for(let i=0;i<=seg;i++){const t=a0+(a1-a0)*i/seg;let[r,y]=prof[j];if(mod)[r,y]=mod(t,r,y,j);G[j][i]={p:[r*Math.sin(t)+at[0],y+at[1],r*Math.cos(t)+at[2]],n:[0,0,0],c:typeof col=='function'?col(t,y):col}}}
+const tri=(a,b,c)=>{const n=cross(sub(b.p,a.p),sub(c.p,a.p));for(const v of[a,b,c])for(let k=0;k<3;k++)v.n[k]+=n[k]};
+const T=[];for(let j=0;j<prof.length-1;j++)for(let i=0;i<seg;i++){const a=G[j][i],b=G[j][i+1],c=G[j+1][i+1],d=G[j+1][i];T.push([a,b,c],[a,c,d])}
+T.forEach(t=>tri(...t));
+if(a1-a0>6.28)G.forEach(g=>{const s=g[0].n.map((v,k)=>v+g[seg].n[k]);g[0].n=g[seg].n=s});
+T.forEach(t=>t.forEach(v=>out.push(...v.p,...norm(v.n),...v.c)))}
+const quadf=(out,pts,n,c)=>{for(const i of[0,1,2,0,2,3])out.push(...pts[i],...n,...c)};
+const ball=(out,at,r,col,sy=1)=>lathe(out,[...Array(9)].map((_,i)=>[r*Math.sin(i*Math.PI/8),-r*sy*Math.cos(i*Math.PI/8)]),col,{seg:14,at});
+const objs=[];
+function mesh(data,o={}){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);const m={b,n:data.length/9,pos:[0,0,0],ry:0,s:1,alpha:1,spec:.15,shine:20,kind:0,show:true,...o};objs.push(m);return m}
+
+const pink=rgb('f4a9bd'),choc=rgb('4a2115'),cream=rgb('fff1df'),sponge=rgb('d99a55'),jam=rgb('b51f3c'),gold=rgb('e8bd62'),red=rgb('c3142d'),leaf=rgb('3f7d33');
+const inR=(t,a0,a1)=>{t=((t-a0)%TAU+TAU)%TAU;return t<a1-a0};
+function half(a0,a1){const g={frost:[],choc:[],cream:[],berry:[],crumb:[],gold:[]},o={a0,a1,seg:Math.ceil((a1-a0)*40)};
+lathe(g.frost,[[1.5,0],[1.5,.5],[1.5,1.1]],pink,o);
+lathe(g.choc,[[1.5,1.1],[1.47,1.17],[1.4,1.2],[.7,1.2],[0,1.2]],choc,o);
+const drip=t=>.98-.42*Math.pow(Math.max(0,Math.sin(t*11+Math.sin(t*3)*2)),4)*(.65+.35*Math.sin(t*5+1));
+lathe(g.choc,[[1.4,1.205],[1.49,1.19],[1.535,1.13],[1.54,1],[1.545,0],[1.5,0]],choc,{...o,seg:Math.ceil((a1-a0)*90),mod:(t,r,y,j)=>j<3?[r,y]:j==3?[r,Math.min(1.05,drip(t)+.08)]:j==4?[r,drip(t)]:[r,drip(t)-.035]});
+for(let i=0;i<72;i++){const t=i/72*TAU;if(inR(t,a0,a1))ball(g.cream,[1.52*Math.sin(t),.06,1.52*Math.cos(t)],.072,cream)}
+for(let i=0;i<12;i++){const t=(i+.5)/12*TAU;if(!inR(t,a0,a1))continue;const x=1.17*Math.sin(t),z=1.17*Math.cos(t);
+lathe(g.cream,[[.19,0],[.2,.05],[.15,.09],[.155,.12],[.085,.17],[.09,.19],[0,.24]],cream,{seg:42,at:[x,1.2,z],mod:(a,r,y)=>[r*(1+.17*Math.sin(7*a+y*34)),y]});
+if(i%2==0){lathe(g.berry,[[0,0],[.1,.01],[.15,.07],[.14,.14],[.09,.23],[.04,.28],[0,.29]],red,{seg:24,at:[x,1.36,z]});lathe(g.cream,[[0,.02],[.11,0],[0,.035]],leaf,{seg:10,at:[x,1.355,z],mod:(a,r,y)=>[r*(1+.45*Math.sin(5*a)),y]})}
+else ball(g.gold,[x,1.45,z],.05,gold)}
+for(let i=0;i<60;i++){const t=i*2.39996,r=.2+.72*((i*37%60)/60);if(inR(t,a0,a1))ball(g.gold,[r*Math.sin(t),1.21,r*Math.cos(t)],.022,i%3?gold:cream)}
+for(const[t,s]of[[a0,-1],[a1,1]]){const d=[Math.sin(t),0,Math.cos(t)],n=[s*Math.cos(t),0,-s*Math.sin(t)],p=(r,y)=>[d[0]*r,y,d[2]*r];
+for(const[y0,y1,c]of[[0,.3,sponge],[.3,.42,cream],[.42,.7,sponge],[.7,.8,jam],[.8,1.1,sponge],[1.1,1.2,choc]])quadf(g.crumb,[p(0,y0),p(1.44,y0),p(1.44,y1),p(0,y1)],n,c);
+quadf(g.frost,[p(1.44,0),p(1.5,0),p(1.5,1.12),p(1.44,1.19)],n,pink)}
+return[mesh(g.frost,{spec:.12,kind:3}),mesh(g.choc,{spec:.75,shine:55}),mesh(g.cream,{spec:.2,shine:14}),mesh(g.berry,{spec:.9,shine:60,kind:2}),mesh(g.crumb,{spec:.03,kind:1}),mesh(g.gold,{spec:1.6,shine:30})]}
+const main=half(A1,A0+TAU),slice=half(A0,A1);
+// stand and plate
+let d=[];lathe(d,[[2.02,-.11],[2.14,-.03],[2.15,0],[2.08,.01],[1.9,-.01],[0,-.01]],rgb('f6f1f4'),{seg:96});
+lathe(d,[[0,-.11],[2.02,-.11]],rgb('cbbfca'),{seg:96});
+lathe(d,[[.98,-.82],[.95,-.77],[.5,-.72],[.24,-.6],[.19,-.4],[.27,-.2],[.6,-.11]],rgb('efe6ed'));mesh(d,{spec:.9,shine:70});
+d=[];for(const[r,y]of[[2.14,-.005],[.96,-.775],[.24,-.56]])lathe(d,[[r,y-.025],[r+.022,y],[r,y+.025]],gold,{seg:96});mesh(d,{spec:1.8,shine:28});
+const candles=[[-.55,.2],[-.02,-.3],[.55,-.22]],flames=[];
+candles.forEach(([x,z],i)=>{d=[];const c=rgb(['8fc7ff','ffd27a','c4a2ff'][i]);
+lathe(d,[...Array(25)].map((_,j)=>[.055,j*.028]),(t,y)=>((t/TAU*2+y*5)%1)<.45?cream:c,{seg:48,at:[x,1.2,z]});lathe(d,[[.055,.672],[0,.69]],cream,{seg:24,at:[x,1.2,z]});lathe(d,[[.009,.68],[.009,.76],[0,.77]],[.08,.05,.04],{seg:8,at:[x,1.2,z]});
+candles[i]=mesh(d,{spec:.4});flames.push([x,2.08,z])});
+d=[];{const side=[[0,.14],[1.5,.14],[1.82,.06],[1.62,0],[0,0]];for(const s of[-.014,.014])for(let i=1;i<side.length-1;i++)quadf(d,[side[0],side[i],side[i+1],side[i+1]].map(([z,y])=>[s,y,z]),[s>0?1:-1,0,0],rgb('dfe5ee'));
+side.forEach(([z,y],i)=>{const[z2,y2]=side[(i+1)%side.length];quadf(d,[[-.014,y,z],[.014,y,z],[.014,y2,z2],[-.014,y2,z2]],[0,1,0],rgb('f4f7fb'))})}
+const blade=mesh(d,{spec:2.2,shine:45,show:false});d=[];lathe(d,[[0,0],[.07,.01],[.08,.3],[.065,.55],[0,.57]],rgb('35142f'),{seg:20});
+{for(let i=0;i<d.length;i+=9)for(const k of[0,3]){const y=d[i+k+1],z=d[i+k+2];d[i+k+1]=z+(k?0:.07);d[i+k+2]=y+(k?0:1.8)}}const handle=mesh(d,{spec:.8,shine:40,show:false});
+
+let yaw=0,pitch=.46,drag=null,lit=0,flame=0,smoke=-9,t0=performance.now(),tweens=[],gen=0,armed=null;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);if(armed){if(!armed.busy)armed.y0=e.clientY}else drag=[e.clientX,e.clientY]};
+cv.onpointermove=e=>{if(armed){if(armed.y0!=null&&!armed.busy)stroke(Math.max(0,Math.min(1,(e.clientY-armed.y0)/130)));return}if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.min(1.1,Math.max(.15,pitch+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null;if(armed&&!armed.busy&&armed.y0!=null){armed.y0=null;stroke(0)}};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const tween=(ms,fn,done)=>tweens.push({s:performance.now(),ms,fn,done,gen});
+function model(o){const c=Math.cos(o.ry)*o.s,s=Math.sin(o.ry)*o.s;return new Float32Array([c,0,-s,0,0,o.s,0,0,s,0,c,0,...o.pos,1])}
+function render(now){const t=(now-t0)/1000;
+const run=tweens;tweens=[];const keep=run.filter(w=>{if(w.gen!=gen)return false;const k=Math.max(0,Math.min(1,(now-w.s)/w.ms));w.fn(ease(k));if(k<1)return true;w.done&&w.done();return false});tweens=keep.concat(tweens);
+const W=cv.clientWidth,H=cv.clientHeight,r=Math.min(2,devicePixelRatio||1);if(cv.width!=Math.round(W*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
+gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+const asp=W/H,ft=Math.tan(.29),dist=Math.max(8.6,2.4/(ft*asp)),y=yaw+(drag||armed?0:Math.sin(t*.35)*.12),tg=[0,.62,0];
+const eye=[dist*Math.cos(pitch)*Math.sin(y),tg[1]+dist*Math.sin(pitch),dist*Math.cos(pitch)*Math.cos(y)];
+const z=norm(sub(eye,tg)),x=norm(cross([0,1,0],z)),u=cross(z,x),f=1/ft,near=.5,far=50,a=(far+near)/(near-far),b=2*far*near/(near-far);
+const view=[x[0],u[0],z[0],0,x[1],u[1],z[1],0,x[2],u[2],z[2],0,-dot(x,eye),-dot(u,eye),-dot(z,eye),1],proj=[f/asp,0,0,0,0,f,0,0,0,0,a,-1,0,0,b,0],V=new Float32Array(16);
+for(let c=0;c<4;c++)for(let q=0;q<4;q++)V[c*4+q]=[0,1,2,3].reduce((s,k)=>s+proj[k*4+q]*view[c*4+k],0);
+const flick=.93+.07*Math.sin(t*13)*Math.sin(t*7.3);
+gl.useProgram(P);const U=n=>gl.getUniformLocation(P,n);gl.uniformMatrix4fv(U('V'),false,V);gl.uniform3fv(U('eye'),eye);gl.uniform3fv(U('L[0]'),flames.flat());gl.uniform1f(U('lit'),lit*flick);
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+const loc=['p','n','c'].map(n=>gl.getAttribLocation(P,n));loc.forEach(l=>gl.enableVertexAttribArray(l));
+for(const o of[...objs].sort((p,q)=>(p.alpha<1)-(q.alpha<1))){if(!o.show||!o.n)continue;gl.bindBuffer(gl.ARRAY_BUFFER,o.b);loc.forEach((l,i)=>gl.vertexAttribPointer(l,3,gl.FLOAT,false,36,i*12));
+for(const k of['spec','shine','kind','alpha'])gl.uniform1f(U(k),o[k]);gl.uniformMatrix4fv(U('M'),false,model(o));gl.drawArrays(gl.TRIANGLES,0,o.n)}
+loc.forEach(l=>gl.disableVertexAttribArray(l));
+gl.useProgram(F);const G=n=>gl.getUniformLocation(F,n),q=gl.getAttribLocation(F,'q');gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(q);gl.vertexAttribPointer(q,2,gl.FLOAT,false,0,0);
+gl.uniformMatrix4fv(G('V'),false,V);gl.uniform3fv(G('rt'),x);gl.uniform3fv(G('up'),u);gl.depthMask(false);
+const spr=(at,s,k,al,ph)=>{gl.uniform3fv(G('at'),at);gl.uniform2fv(G('s'),s);gl.uniform1f(G('k'),k);gl.uniform1f(G('a'),al);gl.uniform1f(G('t'),t+ph);gl.drawArrays(gl.TRIANGLES,0,6)};
+flames.forEach((p,i)=>{if(flame>0){spr(p,[.55,.55],1,flame*flick,i);spr(p,[.11*flame,.2*flame*flick],0,1,i*2)}
+const s=(now-smoke)/1800;if(s<1)for(let j=0;j<6;j++){const h=s*1.3-j*.09;if(h>0)spr([p[0]+Math.sin(h*7+i)*.08*h,p[1]+h,p[2]],[.07+h*.13,.1+h*.13],2,1-s,0)}});
+gl.depthMask(true);gl.disableVertexAttribArray(q)}
+const loop=now=>{render(now);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+const knife=(a,y)=>{blade.ry=handle.ry=a;blade.pos=handle.pos=[0,y,0]},HOV=1.75,depth=k=>HOV-(HOV-.02)*k;
+const marks=[A0,A1].map(a=>{const d=[],sn=Math.sin(a),cs=Math.cos(a),p=(r,y,w)=>[sn*r+cs*w,y,cs*r-sn*w],ink=rgb('160704');
+quadf(d,[p(0,1.214,-.016),p(1.55,1.214,-.016),p(1.55,1.214,.016),p(0,1.214,.016)],[0,1,0],ink);
+quadf(d,[p(1.557,0,-.016),p(1.557,0,.016),p(1.557,1.214,.016),p(1.557,1.214,-.016)],[sn,0,cs],ink);
+return mesh(d,{spec:.03,show:false})});
+const touch=v=>cv.style.touchAction=v;
+function stroke(k){const cur=armed;cur.k=k;knife(cur.a,depth(k));if(k<1||cur.cut)return;cur.busy=cur.cut=true;window.liveCut?.();marks[cur.i].show=true;navigator.vibrate?.(35);cur.onStroke();
+tween(500,q=>knife(cur.a,depth(1-q)),()=>{armed=null;blade.show=handle.show=false;touch('pan-y');cur.done()})}
+return{
+light(){tween(900,k=>{lit=k;flame=k})},
+blow(){smoke=performance.now();tween(350,k=>{flame=1-k;lit=1-k})},
+arm(i,onStroke,done){armed={i,a:[A0,A1][i],y0:null,onStroke,done};candles.forEach(c=>c.show=false);yaw=0;pitch=.6;blade.show=handle.show=true;knife(armed.a,HOV);touch('none')},
+auto(){const cur=armed;if(!cur||cur.busy)return;cur.busy=true;tween(700,k=>{if(!cur.cut)stroke(k)})},
+openSlice(done){marks.forEach(m=>m.show=false);const m=(A0+A1)/2;tween(900,k=>slice.forEach(o=>o.pos=[Math.sin(m)*.62*k,.02*k,Math.cos(m)*.62*k]),done)},
+feed(done,me){const m=(A0+A1)/2,dx=Math.sin(m),dz=Math.cos(m),set=(d,y,al)=>slice.forEach(o=>{o.show=true;o.pos=[dx*d,y,dz*d];o.alpha=al});
+const fly=()=>tween(1500,k=>set(.62+(me?2.4:1.6)*k,.02+(me?.4:1.5)*k,k<.7?1:(1-k)/.3),()=>{slice.forEach(o=>o.show=false);done()});
+if(me)tween(700,k=>set(.62,.02,k),fly);else fly()},
+snap(){render(performance.now());return cv.toDataURL('image/png')},
+reset(){gen++;tweens=[];armed=null;touch('pan-y');marks.forEach(m=>m.show=false);lit=flame=0;smoke=-9e4;yaw=0;pitch=.46;blade.show=handle.show=false;candles.forEach(c=>c.show=true);slice.forEach(o=>{o.show=true;o.alpha=1;o.pos=[0,0,0]})}
+}})();
+const $=id=>document.getElementById(id),pick=a=>a[Math.random()*a.length|0];
+let store={};try{store=JSON.parse(localStorage.getItem('bday')||'{}')}catch(e){}
+const KEYS=['me','her','promise','msg','reasons','hermsg0','meet','herwish'],data=()=>Object.fromEntries(KEYS.map(k=>[k,$(k).value]));
+function save(){store=data();try{localStorage.setItem('bday',JSON.stringify(store))}catch(e){}}
+function title(){const m=$('me').value.trim();$('title').textContent='Happy Birthday'+(m?', '+m:'');}
+for(const k of KEYS){const s=window.claude?.hot?.data?.[k]??store[k];if(s!==undefined && s!==null)$(k).value=s;$(k).oninput=()=>{save();title()}}
+window.claude?.hot?.snapshot(data);
+title();
+
+let day=new Date("2026-12-27T00:00:00+05:30").getTime(),party=false;
+function tick(){const d=day-Date.now(),big=$('big'),b=big.firstElementChild;
+if(d<=0){$('count').textContent=d>-864e5?"🎉 It's your birthday!":'What a birthday that was 💕';
+if(!party&&d>-5000){party=true;big.hidden=false;big.className='hb';b.textContent='Happy Birthday!';rain(150);navigator.vibrate?.([200,100,200]);tune();setTimeout(()=>big.hidden=true,4500)}return}
+if(d<=10000){big.hidden=false;big.className='';b.textContent=Math.ceil(d/1000)}
+const s=d/1000|0;$('count').textContent=`⏳ ${s/3600|0}h ${s/60%60|0}m ${s%60}s to your birthday`}
+tick();setInterval(tick,250);
+
+function rain(n=60,into=document.body){const c=['#ff8fb1','#f0c97c','#c4a2ff','#8fc7ff','#fff4ee'];for(let i=0;i<n;i++){const e=document.createElement('i');e.className='fall';e.style.cssText=`left:${Math.random()*100}vw;width:${5+Math.random()*5}px;height:${9+Math.random()*8}px;background:${pick(c)};animation-duration:${2+Math.random()*2.5}s`;into.append(e);setTimeout(()=>e.remove(),4600)}}
+
+var ac;
+function tune(){try{ac=ac||new AudioContext();ac.resume();let t=ac.currentTime+.05;
+const f={G:392,A:440,B:494,C:523,D:587,E:659,F:698,g:784};
+'G.75 G.25 A1 G1 C1 B2 G.75 G.25 A1 G1 D1 C2 G.75 G.25 g1 E1 C1 B1 A2 F.75 F.25 E1 C1 D1 C2'.split(' ').forEach(n=>{const o=ac.createOscillator(),v=ac.createGain(),d=+n.slice(1)*.48;o.type='triangle';o.frequency.value=f[n[0]];v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.3,t+.03);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d);t+=d})}catch(e){}}
+$('song').onclick=tune;
+
+let stage=0,cutNo=0,shot=null,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const to=el=>el.scrollIntoView({behavior:'smooth',block:'start'});
+const S=[['Light the candles','Dim your room lights. Ask her to dim hers too'],['Make a wish & blow','Both close your eyes. Count 3, 2, 1 aloud together'],['Swipe down on the cake','A slice needs two cuts. The first one is yours'],['First bite for her','Bring your screen close to the camera'],['One bite for me','Now she feeds you. Open wide!'],['Open my birthday note','Celebration complete']];
+const HERS=['Her cut: swipe down','She slides her finger down her screen, you follow her'];
+const BOND=[[0,'Miles apart'],[.2,'Same flame'],[.4,'Same wish'],[.65,'Same cake'],[.85,'Same sweetness'],[1,'Together']];
+const nm=k=>$(k).value.trim();
+function ui(busy){const c=stage==2&&cutNo==1?HERS:S[stage];
+$('main').textContent=c[0].replace('for her','for '+(nm('her')||'her'));$('step').textContent=c[1];$('main').disabled=!!busy;
+document.querySelectorAll('.dots i').forEach((d,i)=>d.className=i<stage?'on':'');
+const[n,t]=BOND[stage];$('bond').style.setProperty('--n',n);$('bond').classList.toggle('met',n==1);$('bondtxt').textContent=t;
+$('b1').textContent=Array.from(nm('me'))[0]?.toUpperCase()||'Me';$('b2').textContent=Array.from(nm('her'))[0]?.toUpperCase()||'Her'}
+function go(n){stage=n;ui()}
+function swish(){try{ac=ac||new AudioContext();ac.resume();const n=ac.sampleRate*.35|0,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const src=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=2600;v.gain.value=.3;src.connect(f).connect(v).connect(ac.destination);src.start()}catch(e){}}
+function lanterns(){[['a',nm('me')||'My wish'],['b',nm('her')||'Her wish']].forEach(([c,n])=>{const d=document.createElement('div'),t=document.createElement('span');d.className='lan '+c;t.textContent=n;d.append(t);$('stage').append(d);later(()=>d.remove(),7000)})}
+function cutUI(on){$('cuthint').hidden=!on;$('hint').textContent=on?'Swipe down on the cake to cut':'Swipe the cake to turn it';
+if(on)$('cuthint').textContent=cutNo?`✋ ${nm('her')||'Her'}'s cut ↓`:`✋ ${nm('me')?nm('me')+"'s":'Your'} cut ↓`}
+function armCut(){Cake.arm(cutNo,swish,()=>{if(cutNo==0){cutNo=1;rain(15);armCut()}else{cutUI(false);ui(true);Cake.openSlice(()=>{shot=Cake.snap();rain(70);go(3)})}});cutUI(true);ui()}
+$('main').onclick=()=>{
+if(stage==0){Cake.light();go(1)}
+else if(stage==1){Cake.blow();rain();lanterns();cutNo=0;stage=2;ui(true);later(armCut,1600)}
+else if(stage==2)Cake.auto();
+else if(stage==3){ui(true);Cake.feed(()=>{rain(30);go(4)})}
+else if(stage==4){ui(true);Cake.feed(()=>{rain(90);go(5);openNote()},true)}
+else openNote()};
+const note=$('note');
+function openNote(){later(()=>{$('dear').textContent='Dear '+(nm('me')||'Birthday Star')+',';note.className='';note.showModal()},1200)}
+$('seal').onclick=()=>{note.className='open';tune();rain(70,note);setTimeout(()=>{const t=$('msg');t.style.height='auto';t.style.height=t.scrollHeight+'px'},950)};
+$('close').onclick=()=>note.close();
+note.addEventListener('close',()=>{if(stage==5)to($('sec-hold'))});
+$('again').onclick=()=>{timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.lan').forEach(e=>e.remove());cutNo=0;shot=null;Cake.reset();cutUI(false);go(0)};
+for(const k of['me','her'])$(k).addEventListener('input',()=>ui($('main').disabled));
+ui();
+
+const G={
+know:{how:'She answers about you, then you answer about her. You judge: right or wrong?',list:['What is my favourite food?','What did I wear when we first met or first video called?','What makes me angry very fast?','What is my dream place to visit?','Which song reminds you of me?','What was the first thing I liked about you?','Am I a morning person or night person?','What do I do when I miss you?','What is my favourite colour?','What gift would make me happiest?']},
+this:{how:'Count 3, 2, 1 and both say your answer together. Same answer = 1 point.',list:['Beach or mountains?','Call or text?','Chai or coffee?','Movie night or long drive?','Pizza or momos?','Who said "I love you" first: me or you?','Who gets jealous more: me or you?','Sunrise or sunset?','Who will cook after we live together: me or you?','Surprise gift or planned date?']},
+td:{how:'Take turns. Choose truth or dare.',truth:['When did you know you liked me?','What is one thing about me you miss the most?','What is a small thing I do that makes you smile?','What was your first impression of me?','What is one dream you have for us?','What is the funniest thing that happened between us?'],dare:['Say 3 things you love about me without stopping.','Sing 2 lines of any song for me.','Do your best imitation of me.','Show the most funny face for a screenshot.','Draw me in 30 seconds and show it.','Say "Happy Birthday" in your most filmy style.']}};
+let game='know',score=0,left=[];
+function btn(t,fn,c){const b=document.createElement('button');b.textContent=t;b.onclick=fn;if(c)b.className=c;$('btns').append(b)}
+function next(){if(!left.length)left=[...G[game].list];$('q').textContent=left.splice(Math.random()*left.length|0,1)[0]}
+function point(n){score+=n;$('score').textContent='Score: '+score+' 💖';if(n)rain(10);next()}
+function show(g){game=g;score=0;left=[];$('btns').textContent='';$('how').textContent=G[g].how;$('score').textContent='';
+document.querySelectorAll('[data-g]').forEach(b=>b.className=b.dataset.g==g?'':'alt');
+if(g=='td'){$('q').textContent='Ready? 😄';for(const t of ['truth','dare'])btn(t=='truth'?'Truth':'Dare',()=>$('q').textContent=pick(G.td[t].filter(x=>x!=$('q').textContent)))}
+else{next();btn(g=='know'?'✅ Right':'✅ Same',()=>point(1));btn(g=='know'?'❌ Wrong':'❌ Different',()=>point(0),'alt')}}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>show(b.dataset.g));
+show('know');
+
+const POS=[[18,28],[50,18],[82,32],[30,62],[68,66],[50,44],[14,80]];
+function sky(){const list=$('reasons').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,7),seen=new Set();$('sky').textContent='';$('reason').textContent='';$('openher').disabled=list.length>0;
+list.forEach((r,i)=>{const b=document.createElement('button');b.textContent='✦';b.setAttribute('aria-label','Reason '+(i+1));b.style.left=POS[i][0]+'%';b.style.top=POS[i][1]+'%';b.onclick=()=>{b.className='seen';seen.add(i);$('reason').textContent=r;if(seen.size==list.length)$('openher').disabled=false};$('sky').append(b)})}
+$('reasons').addEventListener('change',sky);sky();
+function thump(){try{ac=ac||new AudioContext();ac.resume();for(const d of[0,.22]){const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+d;o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(50,t+.15);v.gain.setValueAtTime(.5,t);v.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.2)}}catch(e){}}
+let holding=0,beat;const H=$('hold');
+function stop(done){if(!holding)return;cancelAnimationFrame(holding);holding=0;clearInterval(beat);if(!done){H.style.setProperty('--p',0);$('holdmsg').textContent='Almost! Hold again, together'}}
+function start(){if(holding)return;const t0=performance.now();thump();beat=setInterval(thump,900);$('holdmsg').textContent="Don't let go…";
+const run=now=>{const p=Math.min(100,(now-t0)/50);H.style.setProperty('--p',p);if(p<100){holding=requestAnimationFrame(run);return}stop(true);rain(70);navigator.vibrate?.([80,120,80]);$('holdmsg').textContent='Two hearts, one moment. Now tell each other one thing you miss.';later(()=>to($('sec-stars')),4500)};holding=requestAnimationFrame(run)}
+H.onpointerdown=e=>{H.setPointerCapture(e.pointerId);start()};H.onpointerup=H.onpointercancel=()=>stop();H.oncontextmenu=e=>e.preventDefault();
+H.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();start()}};H.onkeyup=()=>stop();
+const hn=$('hernote');
+hn.addEventListener('close',()=>to($('keep')));
+$('openher').onclick=()=>{const h=$('her').value.trim(),m=$('me').value.trim();$('herdear').textContent='My dear '+(h||'love')+',';$('hermsg').textContent=$('hermsg0').value;$('hersign').textContent='Yours'+(m?', '+m:'');hn.className='';hn.showModal()};
+$('herseal').onclick=()=>{hn.className='open';rain(70,hn)};$('herclose').onclick=()=>hn.close();
+function meet(){const v=$('meet').value;if(!v){$('meetmsg').textContent='';return}const n=Math.round((new Date(v+'T00:00')-new Date().setHours(0,0,0,0))/864e5);$('meetmsg').textContent=n>1?`💞 ${n} days until we meet`:n==1?'💞 We meet tomorrow!':n==0?'💞 We meet today!':''}
+$('meet').addEventListener('input',meet);meet();
+
+// memory card
+const cap=n=>Promise.resolve(null);
+const dbp=cap('db'),dlp=cap('downloads');
+let local={},remote={},blob=null;try{local=JSON.parse(localStorage.getItem('bday-mem')||'{}')}catch(e){}
+const night=()=>Date.now()<new Date(2026,11,28)?new Date(2026,11,27):new Date();
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pair=r=>r.me&&r.her?`${r.me} & ${r.her}`:r.me?`${r.me} & my love`:r.her?`Me & ${r.her}`:'You & Me';
+function renderMem(){const all={...local,...remote},box=$('memories');box.textContent='';
+Object.keys(all).sort().reverse().forEach(k=>{const r=all[k],d=document.createElement('div');d.className='mem';
+[[r.date,'d'],[pair(r),'n'],[r.wish&&'Her wish: '+r.wish],[r.promise&&'Our promise: '+r.promise]].forEach(([t,c])=>{if(!t)return;const p=document.createElement('p');p.textContent=t;if(c)p.className=c;d.append(p)});box.append(d)});
+$('memtitle').hidden=!box.children.length}
+renderMem();
+dbp.then(db=>db?.collection('memories').onSnapshot(q=>{remote={};q.docs.forEach(d=>remote[d.id]=d.data());renderMem()},()=>{}));
+function wrap(x,t,max){const out=[''];for(const w of t.split(/\s+/)){const i=out.length-1,n=(out[i]+' '+w).trim();if(out[i]&&x.measureText(n).width>max)out.push(w);else out[i]=n}return out}
+async function drawCard(r){
+try{await Promise.race([Promise.all([document.fonts.load("700 100px 'Dancing Script'"),document.fonts.load("600 44px Fraunces")]),new Promise(ok=>setTimeout(ok,2500))])}catch(e){}
+const c=document.createElement('canvas'),x=c.getContext('2d'),BODY="400 38px Fraunces,Georgia,serif";x.font=BODY;
+const blocks=[[r.her?r.her.toUpperCase()+"'S WISH":'HER WISH FOR ME',r.wish],['OUR PROMISE',r.promise]].filter(b=>b[1]).map(([l,t])=>[l,wrap(x,t,860)]);
+const days=r.meet?Math.round((new Date(r.meet+'T00:00')-new Date(night()).setHours(0,0,0,0))/864e5):0;
+const H=1140+blocks.reduce((n,b)=>n+82+b[1].length*50,0)+(days>0?100:0);c.width=1080;c.height=H;
+const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#4a2251');g.addColorStop(1,'#130a1a');x.fillStyle=g;x.fillRect(0,0,1080,H);
+x.strokeStyle='#d8ae62';x.lineWidth=4;x.strokeRect(36,36,1008,H-72);x.lineWidth=1.5;x.strokeRect(52,52,976,H-104);x.textAlign='center';
+const say=(t,y,font,color)=>{x.font=font;x.fillStyle=color;x.fillText(t,540,y,900)};
+say('O U R   B I R T H D A Y   N I G H T',130,"600 28px 'DM Sans',sans-serif",'#f0c97c');
+say(r.date,188,"400 38px Fraunces,Georgia,serif",'#d9c3da');
+say(pair(r),310,"700 100px 'Dancing Script',cursive",'#ffffff');
+const src=shot||Cake.snap();if(src){const im=new Image();im.src=src;await im.decode();const w=Math.min(960,680*im.width/im.height);x.drawImage(im,540-w/2,310,w,w*im.height/im.width)}
+let y=1035;say('Miles apart, one cake',y,"600 46px Fraunces,Georgia,serif",'#ffc2d6');y+=80;
+for(const[l,lines]of blocks){say(l,y,"600 26px 'DM Sans',sans-serif",'#f0c97c');y+=50;for(const t of lines){say(t,y,BODY,'#fbf3f0');y+=50}y+=32}
+if(days>0)say(`${days} day${days>1?'s':''} until we meet 💞`,y+10,"600 36px 'DM Sans',sans-serif",'#ff8fb1');
+return c}
+$('make').onclick=async()=>{const d=night(),key=iso(d),r={date:d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}),me:nm('me'),her:nm('her'),wish:nm('herwish'),promise:nm('promise'),meet:$('meet').value};
+$('make').disabled=true;local[key]=r;
+try{localStorage.setItem('bday-mem',JSON.stringify(local));$('saved').textContent='Memory saved 💞'}catch(e){$('saved').textContent='Take a screenshot to keep this memory'}
+dbp.then(db=>db?.collection('memories').doc(key).set(r).then(()=>$('saved').textContent='Saved on this page. Open it any time 💞')).catch(()=>{});
+renderMem();
+try{const c=await drawCard(r);$('card').src=c.toDataURL('image/png');$('card').hidden=false;c.toBlob(b=>{blob=b;$('dl').hidden=!b},'image/png');rain(60);setTimeout(()=>to($('card')),100)}
+catch(e){$('saved').textContent='Card could not be made. Take a screenshot instead'}
+$('make').disabled=false};
+$('dl').onclick=async()=>{const name='our-birthday-memory.png',dl=await dlp;
+if(dl){try{await dl.save({filename:name,data:blob})}catch(e){if(e.code!='declined')$('saved').textContent='Could not save here. Take a screenshot of the card 📸'}}
+else if(blob){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+else $('saved').textContent='Take a screenshot of the card to keep it 📸'};
+</script>
+<script>
+(()=>{const by=id=>document.getElementById(id),sky=by('nightSky');for(let i=0;i<48;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;opacity:${.2+Math.random()*.6};animation-delay:${Math.random()*4}s`;sky.append(e)}const intro=by('intro'),main=document.querySelector('main');document.body.style.overflow='hidden';by('begin').onclick=()=>{intro.hidden=true;main.inert=false;document.body.style.overflow='';window.scrollTo(0,0);by('me').focus({preventScroll:true});by('me').blur()};by('hug').onclick=()=>{const h=document.querySelector('.final-heart');h.classList.remove('hugging');void h.offsetWidth;h.classList.add('hugging');by('hugMessage').textContent='Imagine my arms around you, just a little longer. ♡';navigator.vibrate?.([100,80,100]);if(typeof rain==='function')rain(35)};by('replay').onclick=()=>{by('again').click();intro.hidden=false;main.inert=true;document.body.style.overflow='hidden';by('begin').focus()};})();
+</script><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const client=createClient('https://yzkggqhvfvfozuxfgqbl.supabase.co','sb_publishable_zaboNBEK-8x7Xlrv0fUApA_aaHYFUkE');
-const el=id=>document.getElementById(id);let channel,ready=false;const me=crypto.randomUUID();let state={cake:'🎂',moment:'Tonight is ours.'};
-function render(){el('cake').textContent=state.cake;el('moment').textContent=state.moment}
-function apply(a){switch(a){case 'wish':state.moment='May every dream come closer. ✨';break;case 'blow':state={cake:'🍰',moment:'The candles are out. Make a wish!'};break;case 'cut':state={cake:'🍰',moment:'One cake, two hearts. Happy birthday!'};break;case 'hug':state.moment='A warm hug across every mile. 🫂';break;case 'heart':state.moment='My heart is with you. ❤️';navigator.vibrate?.([100,80,100]);break;case 'reset':state={cake:'🎂',moment:'Tonight is ours.'};}render()}
-function join(code){el('create').hidden=true;el('room').hidden=false;el('status').textContent='Connecting…';channel=client.channel('birthday:'+code,{config:{broadcast:{self:false},presence:{key:me}}});channel.on('broadcast',{event:'action'},({payload})=>apply(payload.action)).on('broadcast',{event:'request'},()=>channel.send({type:'broadcast',event:'snapshot',payload:state})).on('broadcast',{event:'snapshot'},({payload})=>{if(typeof payload.cake==='string'&&typeof payload.moment==='string'){state=payload;render()}}).on('presence',{event:'sync'},()=>{el('people').textContent=Object.keys(channel.presenceState()).length+' connected'}).subscribe(async s=>{ready=s==='SUBSCRIBED';el('status').textContent=ready?'Live room connected':s;if(ready){await channel.track({joined:true});await channel.send({type:'broadcast',event:'request',payload:{}})}})}
-el('create').onclick=()=>{const code=crypto.randomUUID();const u=new URL(location.href);u.searchParams.set('room',code);history.replaceState(null,'',u);join(code)};
-el('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);el('share').textContent='Invitation copied'}catch{prompt('Copy this invitation',location.href)}};
-document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{if(!ready){el('status').textContent='Wait for connection';return}const action=b.dataset.action;const result=await channel.send({type:'broadcast',event:'action',payload:{action}});if(result==='ok')apply(action);else el('status').textContent='Send failed. Try again.'});
+const bar=document.createElement('div');bar.style.cssText='position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:9999;background:#241528;color:#fff;padding:8px;border:1px solid #ad8199;border-radius:14px;width:min(92vw,420px);text-align:center;font:13px system-ui';bar.innerHTML='<span id="liveStatus">Not connected</span> <button id="liveInvite" style="padding:7px">Create live room</button>';document.body.append(bar);
+const status=document.getElementById('liveStatus'),invite=document.getElementById('liveInvite');let channel,ready=false,remote=false,remoteCut=false;const me=crypto.randomUUID();let count=0;
+function send(action){if(ready&&!remote)channel.send({type:'broadcast',event:'action',payload:{action}})}
+function join(code){invite.textContent='Copy invitation';status.textContent='Connecting…';channel=client.channel('birthday:'+code,{config:{broadcast:{self:false},presence:{key:me}}});channel.on('presence',{event:'sync'},()=>{count=Object.keys(channel.presenceState()).length;status.textContent=count+' connected'}).on('broadcast',{event:'action'},({payload})=>{remote=true;try{if(payload.action==='cut'){remoteCut=true;Cake.auto();setTimeout(()=>remoteCut=false,2500)}else if(payload.action==='heartbeat'){thump();navigator.vibrate?.([100,80,100]);document.getElementById('holdmsg').textContent='Your partner sent a heartbeat ♡'}else if(['main','again','hug'].includes(payload.action)){const b=document.getElementById(payload.action);if(!b.disabled)b.click()}}finally{remote=false}}).subscribe(async st=>{ready=st==='SUBSCRIBED';status.textContent=ready?'Live room connected':st;if(ready)await channel.track({joined:true})});}
+invite.onclick=async()=>{if(!channel){const u=new URL(location.href);u.searchParams.set('room',crypto.randomUUID());history.replaceState(null,'',u);join(u.searchParams.get('room'));}try{await navigator.clipboard.writeText(location.href);invite.textContent='Link copied';setTimeout(()=>invite.textContent='Copy invitation',1500)}catch{prompt('Copy invitation',location.href)}};
+for(const id of ['main','again','hug'])document.getElementById(id).addEventListener('click',()=>{if(id==='main'&&stage===2)return;send(id)},true);
+window.liveCut=()=>{if(!remoteCut)send('cut')};document.getElementById('hold').addEventListener('pointerdown',()=>send('heartbeat'));
 const code=new URLSearchParams(location.search).get('room');if(code&&/^[a-f0-9-]{36}$/i.test(code))join(code);
-</script></html>
+</script></body>
+</html>
