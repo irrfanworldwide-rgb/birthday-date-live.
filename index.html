@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Our Birthday Date — Midnight Edition</title>
+<title>Our Birthday Date</title>
 <meta name="claude:search" content="A virtual birthday party for a couple to share on a video call. Light and blow out candles, cut a slice of cake, hear the birthday tune and play three couple games. A warm plum-night design with a pink cake and confetti.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;600&display=swap">
 <style>
@@ -18,13 +18,9 @@ button.alt{background:#ffffff0a;color:var(--ink);border:1px solid #ffffff30}
 button:disabled{opacity:.4;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>
-:root{--bg:#100b19;--ink:#fff1e8;--mut:#cbb9cd;--pink:#ef9bb7;--gold:#e8c78d}body{background:radial-gradient(ellipse at 50% 0%,#38203f 0%,#100b19 60%) fixed;line-height:1.65}main{position:relative;max-width:520px;padding:32px 20px 50px}#nightSky{position:fixed;inset:0;pointer-events:none;overflow:hidden}#nightSky i{position:absolute;background:#ffe4b7;border-radius:50%;box-shadow:0 0 8px #ffdfad;animation:glimmer 4s infinite alternate}@keyframes glimmer{to{opacity:.12}}#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 25%,#432744,#130d20 62%,#0a0811);padding:24px;overflow:auto}#intro[hidden]{display:none}.intro-inner{max-width:420px;width:100%;animation:arrive 1.3s both}.intro-inner h1{font-size:clamp(2.6rem,10vw,4rem);letter-spacing:-.055em;line-height:1.03;margin:24px 0}.intro-inner h1 em{font-weight:400}.intro-inner p:not(.eyebrow){color:var(--mut);font-size:1.02rem}.eyebrow,.chapter{font-size:.65rem;letter-spacing:.19em;color:var(--gold);font-weight:600}.moon{width:110px;height:110px;border-radius:50%;margin:0 auto 30px;background:radial-gradient(circle at 34% 30%,#fff8dd,#e9c9a2 58%,#a77483);box-shadow:0 0 70px #e8c78d55,inset -13px -10px 25px #79526b55;position:relative}.moon:after{content:'✦';position:absolute;right:-35px;top:12px;color:#ffe8b5;font-size:22px}.intro-inner button{display:block;margin:32px auto 18px;width:100%;max-width:300px;padding:17px}.intro-inner button span{margin-left:18px}.intro-inner small,footer{color:#b8a3bc;font-size:.7rem;letter-spacing:.1em}section{background:linear-gradient(150deg,#ffffff0d,#ffffff04);border:1px solid #e8c78d24;box-shadow:0 18px 50px #0003;padding:26px 20px;margin-top:24px;border-radius:26px}h2{font-size:1.8rem;margin-bottom:10px}.chapter{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;text-align:left}.chapter span:last-child{font-size:1rem}.stage{border-radius:32px;background:radial-gradient(ellipse at 50% 65%,#a6546b25,transparent 65%);margin-top:18px}button{background:linear-gradient(115deg,#f9c0cf,#df89a8);box-shadow:0 5px 18px #0002;transition:transform .2s}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #e8c78d;outline-offset:3px}#hold{box-shadow:0 0 45px #ed8bad44}#hold:active{box-shadow:0 0 70px #ed8bad99}.final-heart{font-size:5rem;color:#f3a9c2;text-shadow:0 0 35px #e98bb6;line-height:1.2}#finale p{color:var(--mut);margin:12px 0}#hugMessage{min-height:1.5em}footer{margin-top:36px;line-height:2}#intro .intro-inner{position:relative}@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.nogl .hint:after{content:'Tap the button to celebrate with the illustrated cake.'}.fallbackcake{font-size:7rem;padding:32px 0;line-height:1.2}.fallbackcake small{display:block;font-size:.85rem;color:var(--gold)}#big{z-index:25}.hugging{animation:hugpulse 1s 3}@keyframes hugpulse{50%{transform:scale(1.2);text-shadow:0 0 60px #ff8fb1}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head>
+</head>
 <body>
-<div id="nightSky" aria-hidden="true"></div>
-<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle"><div class="intro-inner"><div class="moon" aria-hidden="true"></div><p class="eyebrow">27 DECEMBER 2026 · A NIGHT FOR US</p><h1 id="introTitle">Miles apart,<br><em>never in heart.</em></h1><p>Tonight, distance doesn't exist.<br>It's just you and me.</p><button id="begin">Begin our night <span>→</span></button><small>Made for two hearts, wherever they are.</small></div></div>
-<main inert>
+<main>
 <style>
 header p.k{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:600}
 h1{font-size:2.2rem;margin-top:8px;background:linear-gradient(100deg,#fff 30%,#ffc2d6 60%,#f0c97c);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -48,8 +44,8 @@ summary{cursor:pointer;color:var(--gold);font-weight:600}
 details label{display:block;text-align:left;margin-top:12px;color:var(--mut)}
 details textarea,details input{display:block;width:100%;margin-top:4px;background:#ffffff0d;border:1px solid #ffffff22;border-radius:12px;color:var(--ink);padding:10px;font:inherit;color-scheme:dark}
 </style>
-<details>
-<summary>Personalize our night (before the call)</summary>
+<details hidden>
+<summary>🔒 Prepare her surprise (before the call)</summary>
 <label>Reasons you love her, one per line<textarea id="reasons" rows="6">Your smile, even on a blurry video call
 The way you say my name
 You stay close, even from far away
@@ -82,7 +78,7 @@ section{scroll-margin-top:12px}
 .lan.a{left:16%;--x:64px}.lan.b{right:16%;--x:-64px}
 @keyframes rise{0%{opacity:0;transform:translateY(40px) scale(.6)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),-240px) scale(.9)}}
 </style>
-<div class="chapter"><span>01 / THE CELEBRATION</span><span>✦</span></div><div class="bond" id="bond"><b id="b1">Me</b><i></i><b id="b2">Her</b></div>
+<div class="bond" id="bond"><b id="b1">Me</b><i></i><b id="b2">Her</b></div>
 <p id="bondtxt">Miles apart</p>
 <div class="stage" id="stage"><canvas id="cake" aria-label="3D birthday cake"></canvas><p id="cuthint" hidden></p><p class="hint" id="hint">Swipe the cake to turn it</p></div>
 <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
@@ -100,13 +96,13 @@ section{scroll-margin-top:12px}
 #reason{font:600 1.15rem/1.4 Fraunces,Georgia,serif;min-height:4.2em;margin-top:12px;display:flex;align-items:center;justify-content:center}
 #meetmsg{color:var(--gold);font-weight:600;margin-top:10px}
 </style>
-<section id="sec-hold"><div class="chapter"><span>02 / THE CONNECTION</span><span>✦</span></div>
+<section id="sec-hold">
 <h2>Close the distance</h2>
-<p style="color:var(--mut)">During your call, hold the heart together on your own screens. This is a shared ritual, not a live connection.</p>
+<p style="color:var(--mut)">You hold the heart here. She puts her finger on the same spot on her screen.</p>
 <button id="hold" aria-label="Hold the heart">♥</button>
 <p id="holdmsg" aria-live="polite">Hold for 5 seconds, looking at each other</p>
 </section>
-<section id="sec-stars"><div class="chapter"><span>03 / THE LITTLE THINGS</span><span>✦</span></div>
+<section id="sec-stars">
 <h2>Why I love you</h2>
 <p style="color:var(--mut)">Let her choose a star</p>
 <div id="sky"></div>
@@ -126,7 +122,7 @@ section{scroll-margin-top:12px}
 .mem{text-align:left;border-top:1px solid #ffffff1f;padding-top:12px;margin-top:12px;font-size:.9rem}
 .mem .d{color:var(--gold);font-weight:600}.mem .n{font:700 1.35rem 'Dancing Script',cursive}
 </style>
-<section id="keep"><div class="chapter"><span>04 / THE KEEPSAKE</span><span>✦</span></div>
+<section id="keep">
 <h2>Keep this night 📸</h2>
 <p style="color:var(--mut)">Type what she wishes you, then save your memory card.</p>
 <input id="herwish" maxlength="120" placeholder="Her wish for you" aria-label="Her wish for you">
@@ -147,7 +143,7 @@ section{scroll-margin-top:12px}
 #score{color:var(--gold);font-weight:600}
 </style>
 <section>
-<div class="chapter"><span>05 / JUST US</span><span>✦</span></div><h2>Play together</h2>
+<h2>Play together</h2>
 <div class="tabs">
 <button data-g="know">Know me?</button><button data-g="this" class="alt">This or that</button><button data-g="td" class="alt">Truth or dare</button>
 </div>
@@ -161,7 +157,7 @@ section{scroll-margin-top:12px}
 .fall{position:fixed;top:-30px;border-radius:2px;pointer-events:none;animation:fall linear forwards;z-index:9}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 </style>
-<section id="finale"><div class="chapter"><span>06 / UNTIL WE MEET</span><span>✦</span></div><div class="final-heart">♡</div><h2>My favorite gift is you.</h2><p>One day, there will be no screen between us. Until then, every little moment counts.</p><button id="hug">Send a virtual hug</button><p id="hugMessage" aria-live="polite"></p><button id="replay" class="alt">Relive the night</button></section><footer>OUR BIRTHDAY DATE · MIDNIGHT EDITION<br>27.12.2026</footer></main>
+</main>
 <style>
 #big{position:fixed;inset:0;display:grid;place-items:center;background:#0b0410e0;z-index:8;pointer-events:none;padding:20px;text-align:center}
 #big[hidden]{display:none}
@@ -217,7 +213,7 @@ dialog::backdrop{background:#0b0410e6;backdrop-filter:blur(8px)}
 <script>
 const Cake=(()=>{
 const cv=document.getElementById('cake'),gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});
-if(!gl){cv.parentNode.classList.add('nogl');const f=document.createElement('div');f.className='fallbackcake';f.textContent='🎂';cv.after(f);return{go:null,light(){f.textContent='🎂✨'},blow(){f.textContent='🎂'},arm(i,a,b){this.go=()=>{this.go=null;a();b()}},auto(){this.go&&this.go()},openSlice(d){f.textContent='🍰';d()},feed(d){f.textContent='💗';d()},snap:()=>null,reset(){this.go=null;f.textContent='🎂'}}}
+if(!gl){cv.parentNode.classList.add('nogl');return{go:null,light(){},blow(){},arm(i,a,b){this.go=()=>{this.go=null;a();b()}},auto(){this.go&&this.go()},openSlice(d){d()},feed(d){d()},snap:()=>null,reset(){this.go=null}}}
 const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);return p};
 const P=prog(`attribute vec3 p,n,c;uniform mat4 V,M;varying vec3 wp,wn,col,op;void main(){vec4 w=M*vec4(p,1.);wp=w.xyz;wn=mat3(M)*n;col=c;op=p;gl_Position=V*w;}`,
 `precision mediump float;varying vec3 wp,wn,col,op;uniform vec3 eye,L[3];uniform float lit,spec,shine,kind,alpha;
@@ -324,13 +320,13 @@ quadf(d,[p(0,1.214,-.016),p(1.55,1.214,-.016),p(1.55,1.214,.016),p(0,1.214,.016)
 quadf(d,[p(1.557,0,-.016),p(1.557,0,.016),p(1.557,1.214,.016),p(1.557,1.214,-.016)],[sn,0,cs],ink);
 return mesh(d,{spec:.03,show:false})});
 const touch=v=>cv.style.touchAction=v;
-function stroke(k){if(window.liveCanCut&&!window.liveCanCut())return;const cur=armed;cur.k=k;knife(cur.a,depth(k));if(k<1||cur.cut)return;cur.busy=cur.cut=true;window.liveCut?.();marks[cur.i].show=true;navigator.vibrate?.(35);cur.onStroke();
+function stroke(k){const cur=armed;cur.k=k;knife(cur.a,depth(k));if(k<1||cur.cut)return;cur.busy=cur.cut=true;marks[cur.i].show=true;navigator.vibrate?.(35);cur.onStroke();
 tween(500,q=>knife(cur.a,depth(1-q)),()=>{armed=null;blade.show=handle.show=false;touch('pan-y');cur.done()})}
 return{
 light(){tween(900,k=>{lit=k;flame=k})},
 blow(){smoke=performance.now();tween(350,k=>{flame=1-k;lit=1-k})},
 arm(i,onStroke,done){armed={i,a:[A0,A1][i],y0:null,onStroke,done};candles.forEach(c=>c.show=false);yaw=0;pitch=.6;blade.show=handle.show=true;knife(armed.a,HOV);touch('none')},
-auto(){if(window.liveCanCut&&!window.liveCanCut())return;const cur=armed;if(!cur||cur.busy)return;cur.busy=true;tween(700,k=>{if(!cur.cut)stroke(k)})},
+auto(){const cur=armed;if(!cur||cur.busy)return;cur.busy=true;tween(700,k=>{if(!cur.cut)stroke(k)})},
 openSlice(done){marks.forEach(m=>m.show=false);const m=(A0+A1)/2;tween(900,k=>slice.forEach(o=>o.pos=[Math.sin(m)*.62*k,.02*k,Math.cos(m)*.62*k]),done)},
 feed(done,me){const m=(A0+A1)/2,dx=Math.sin(m),dz=Math.cos(m),set=(d,y,al)=>slice.forEach(o=>{o.show=true;o.pos=[dx*d,y,dz*d];o.alpha=al});
 const fly=()=>tween(1500,k=>set(.62+(me?2.4:1.6)*k,.02+(me?.4:1.5)*k,k<.7?1:(1-k)/.3),()=>{slice.forEach(o=>o.show=false);done()});
@@ -343,11 +339,11 @@ let store={};try{store=JSON.parse(localStorage.getItem('bday')||'{}')}catch(e){}
 const KEYS=['me','her','promise','msg','reasons','hermsg0','meet','herwish'],data=()=>Object.fromEntries(KEYS.map(k=>[k,$(k).value]));
 function save(){store=data();try{localStorage.setItem('bday',JSON.stringify(store))}catch(e){}}
 function title(){const m=$('me').value.trim();$('title').textContent='Happy Birthday'+(m?', '+m:'');}
-for(const k of KEYS){const s=window.claude?.hot?.data?.[k]??store[k];if(s!==undefined && s!==null)$(k).value=s;$(k).oninput=()=>{save();title()}}
+for(const k of KEYS){const s=window.claude?.hot?.data?.[k]??store[k];if(s)$(k).value=s;$(k).oninput=()=>{save();title()}}
 window.claude?.hot?.snapshot(data);
 title();
 
-let day=new Date("2026-12-27T00:00:00+05:30").getTime(),party=false;
+let day=new Date(2026,11,27).getTime(),party=false;
 function tick(){const d=day-Date.now(),big=$('big'),b=big.firstElementChild;
 if(d<=0){$('count').textContent=d>-864e5?"🎉 It's your birthday!":'What a birthday that was 💕';
 if(!party&&d>-5000){party=true;big.hidden=false;big.className='hb';b.textContent='Happy Birthday!';rain(150);navigator.vibrate?.([200,100,200]);tune();setTimeout(()=>big.hidden=true,4500)}return}
@@ -357,7 +353,7 @@ tick();setInterval(tick,250);
 
 function rain(n=60,into=document.body){const c=['#ff8fb1','#f0c97c','#c4a2ff','#8fc7ff','#fff4ee'];for(let i=0;i<n;i++){const e=document.createElement('i');e.className='fall';e.style.cssText=`left:${Math.random()*100}vw;width:${5+Math.random()*5}px;height:${9+Math.random()*8}px;background:${pick(c)};animation-duration:${2+Math.random()*2.5}s`;into.append(e);setTimeout(()=>e.remove(),4600)}}
 
-var ac;
+let ac;
 function tune(){try{ac=ac||new AudioContext();ac.resume();let t=ac.currentTime+.05;
 const f={G:392,A:440,B:494,C:523,D:587,E:659,F:698,g:784};
 'G.75 G.25 A1 G1 C1 B2 G.75 G.25 A1 G1 D1 C2 G.75 G.25 g1 E1 C1 B1 A2 F.75 F.25 E1 C1 D1 C2'.split(' ').forEach(n=>{const o=ac.createOscillator(),v=ac.createGain(),d=+n.slice(1)*.48;o.type='triangle';o.frequency.value=f[n[0]];v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.3,t+.03);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d);t+=d})}catch(e){}}
@@ -374,7 +370,7 @@ function ui(busy){const c=stage==2&&cutNo==1?HERS:S[stage];
 $('main').textContent=c[0].replace('for her','for '+(nm('her')||'her'));$('step').textContent=c[1];$('main').disabled=!!busy;
 document.querySelectorAll('.dots i').forEach((d,i)=>d.className=i<stage?'on':'');
 const[n,t]=BOND[stage];$('bond').style.setProperty('--n',n);$('bond').classList.toggle('met',n==1);$('bondtxt').textContent=t;
-$('b1').textContent=Array.from(nm('me'))[0]?.toUpperCase()||'Me';$('b2').textContent=Array.from(nm('her'))[0]?.toUpperCase()||'Her';window.liveUI?.()}
+$('b1').textContent=Array.from(nm('me'))[0]?.toUpperCase()||'Me';$('b2').textContent=Array.from(nm('her'))[0]?.toUpperCase()||'Her'}
 function go(n){stage=n;ui()}
 function swish(){try{ac=ac||new AudioContext();ac.resume();const n=ac.sampleRate*.35|0,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const src=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=2600;v.gain.value=.3;src.connect(f).connect(v).connect(ac.destination);src.start()}catch(e){}}
 function lanterns(){[['a',nm('me')||'My wish'],['b',nm('her')||'Her wish']].forEach(([c,n])=>{const d=document.createElement('div'),t=document.createElement('span');d.className='lan '+c;t.textContent=n;d.append(t);$('stage').append(d);later(()=>d.remove(),7000)})}
@@ -420,7 +416,7 @@ function thump(){try{ac=ac||new AudioContext();ac.resume();for(const d of[0,.22]
 let holding=0,beat;const H=$('hold');
 function stop(done){if(!holding)return;cancelAnimationFrame(holding);holding=0;clearInterval(beat);if(!done){H.style.setProperty('--p',0);$('holdmsg').textContent='Almost! Hold again, together'}}
 function start(){if(holding)return;const t0=performance.now();thump();beat=setInterval(thump,900);$('holdmsg').textContent="Don't let go…";
-const run=now=>{const p=Math.min(100,(now-t0)/50);H.style.setProperty('--p',p);if(p<100){holding=requestAnimationFrame(run);return}stop(true);rain(70);navigator.vibrate?.([80,120,80]);$('holdmsg').textContent='Two hearts, one moment. Now tell each other one thing you miss.';later(()=>to($('sec-stars')),4500)};holding=requestAnimationFrame(run)}
+const run=now=>{const p=Math.min(100,(now-t0)/50);H.style.setProperty('--p',p);if(p<100){holding=requestAnimationFrame(run);return}stop(true);rain(70);navigator.vibrate?.([80,120,80]);$('holdmsg').textContent='Connected 💞 Now each of you say one thing you miss about the other.';later(()=>to($('sec-stars')),4500)};holding=requestAnimationFrame(run)}
 H.onpointerdown=e=>{H.setPointerCapture(e.pointerId);start()};H.onpointerup=H.onpointercancel=()=>stop();H.oncontextmenu=e=>e.preventDefault();
 H.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();start()}};H.onkeyup=()=>stop();
 const hn=$('hernote');
@@ -431,7 +427,7 @@ function meet(){const v=$('meet').value;if(!v){$('meetmsg').textContent='';retur
 $('meet').addEventListener('input',meet);meet();
 
 // memory card
-const cap=n=>Promise.resolve(null);
+const cap=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 const dbp=cap('db'),dlp=cap('downloads');
 let local={},remote={},blob=null;try{local=JSON.parse(localStorage.getItem('bday-mem')||'{}')}catch(e){}
 const night=()=>Date.now()<new Date(2026,11,28)?new Date(2026,11,27):new Date();
@@ -471,26 +467,8 @@ catch(e){$('saved').textContent='Card could not be made. Take a screenshot inste
 $('make').disabled=false};
 $('dl').onclick=async()=>{const name='our-birthday-memory.png',dl=await dlp;
 if(dl){try{await dl.save({filename:name,data:blob})}catch(e){if(e.code!='declined')$('saved').textContent='Could not save here. Take a screenshot of the card 📸'}}
-else if(blob){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+else if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 else $('saved').textContent='Take a screenshot of the card to keep it 📸'};
 </script>
-<script>
-(()=>{const by=id=>document.getElementById(id),sky=by('nightSky');for(let i=0;i<48;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;opacity:${.2+Math.random()*.6};animation-delay:${Math.random()*4}s`;sky.append(e)}const intro=by('intro'),main=document.querySelector('main');document.body.style.overflow='hidden';by('begin').onclick=()=>{intro.hidden=true;main.inert=false;document.body.style.overflow='';window.scrollTo(0,0);by('me').focus({preventScroll:true});by('me').blur()};by('hug').onclick=()=>{const h=document.querySelector('.final-heart');h.classList.remove('hugging');void h.offsetWidth;h.classList.add('hugging');by('hugMessage').textContent='Imagine my arms around you, just a little longer. ♡';navigator.vibrate?.([100,80,100]);if(typeof rain==='function')rain(35)};by('replay').onclick=()=>{by('again').click();intro.hidden=false;main.inert=true;document.body.style.overflow='hidden';by('begin').focus()};})();
-</script><script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-const client=createClient('https://yzkggqhvfvfozuxfgqbl.supabase.co','sb_publishable_zaboNBEK-8x7Xlrv0fUApA_aaHYFUkE');
-const params=new URLSearchParams(location.search),role=params.has('room')?'guest':'host';let partner=(params.get('partner')||'').slice(0,20),code=params.get('room'),channel,ready=false,count=0;const device=crypto.randomUUID();
-const bar=document.createElement('div');bar.style.cssText='position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:9999;background:#241528;color:white;padding:10px;border:1px solid #ad8199;border-radius:14px;width:min(90vw,420px);text-align:center;font:13px system-ui';bar.innerHTML='<div id="liveStatus"></div><div id="partnerAction" aria-live="polite"></div><button id="liveInvite">Create invitation</button>';document.body.append(bar);document.body.style.paddingBottom='120px';
-const status=$('liveStatus'),invite=$('liveInvite'),notice=$('partnerAction');let mineDone=false,otherDone=false;
-function names(){ $('me').value='Irrfan';$('me').readOnly=true;if(role==='guest'){$('her').value=partner;$('her').readOnly=true}title();ui(); }
-window.liveCanCut=()=>true;
-window.liveUI=()=>{if(stage===2){$('cuthint').textContent='✋ Your cut ↓';$('main').textContent='Swipe down on your cake';$('step').textContent='Make both cuts on your own cake.'}if(stage===3||stage===4){$('main').textContent=stage===3?'Feed '+(role==='host'?($('her').value||'your partner'):'Irrfan'):'Enjoy your bite';$('step').textContent='Your own cake, your own moment.'}};
-function send(action){if(ready)channel.send({type:'broadcast',event:'moment',payload:{action,role,device}}).catch(()=>{});}
-function done(){if(mineDone&&otherDone){notice.textContent='Both cakes are cut! Together across every mile ♡';rain(65)}}
-function join(){channel=client.channel('birthday-independent-v1:'+code,{config:{broadcast:{self:false},presence:{key:device}}});channel.on('presence',{event:'sync'},()=>{count=Object.keys(channel.presenceState()).length;status.textContent=(role==='host'?'Irrfan · Host':partner+' · Partner')+' | '+count+' connected'}).on('broadcast',{event:'moment'},({payload:p})=>{if(!p||p.device===device||p.role===role)return;const who=role==='host'?($('her').value||'Partner'):'Irrfan';const labels={light:' lit the candles',wish:' made a wish',cut:' made a cake cut',complete:' finished cutting the cake',feed:' sent a bite of cake',hug:' sent you a hug',heart:' sent a heartbeat',reset:' restarted their cake'};if(!Object.hasOwn(labels,p.action))return;notice.textContent=who+labels[p.action]+' ♡';if(p.action==='complete'){otherDone=true;done()}if(p.action==='reset')otherDone=false;if(p.action==='hug'||p.action==='heart'){navigator.vibrate?.([100,80,100]);rain(20);if(p.action==='heart')thump()}}).subscribe(async st=>{ready=st==='SUBSCRIBED';status.textContent=ready?'Connected · waiting for partner':st;if(ready)await channel.track({role})});}
-names();status.textContent=role==='host'?'Irrfan · Host':'Connecting as '+partner; if(role==='guest'){invite.hidden=true;if(code&&/^[a-f0-9-]{36}$/i.test(code))join();else status.textContent='Invalid invitation';}
-invite.onclick=async()=>{partner=$('her').value.trim();if(!partner){$('her').focus();alert('Enter your partner name first');return}if(!channel){code=crypto.randomUUID();join()}const u=new URL(location.href);u.search='';u.searchParams.set('room',code);u.searchParams.set('partner',partner);try{await navigator.clipboard.writeText(u.href);invite.textContent='Invitation copied'}catch{prompt('Copy invitation',u.href)}};
-$('main').addEventListener('click',()=>{const a={0:'light',1:'wish',3:'feed',4:'feed'}[stage];if(a)send(a)},true);
-window.liveCut=()=>{send('cut');if(cutNo===1){mineDone=true;send('complete');done()}};
-$('again').addEventListener('click',()=>{mineDone=false;send('reset')});$('hug').addEventListener('click',()=>send('hug'));$('hold').addEventListener('pointerdown',()=>send('heart'));
-</script></body></html>
+</body>
+</html>
