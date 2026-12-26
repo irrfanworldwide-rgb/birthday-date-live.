@@ -28,6 +28,20 @@ main{padding-top:0}#bar{position:sticky;top:0;z-index:6;padding:12px 4px;display
 #room{margin:12px 0;font-size:13px;color:#e9c998}#identity{display:block;overflow-wrap:anywhere}#room button{font-size:13px;padding:10px 15px}#pair{display:flex;gap:8px;margin:12px 0}#pair div{flex:1;min-width:0;border:1px solid #f4bbbc33;border-radius:16px;background:#ffffff08;padding:12px 5px;font-size:13px;overflow-wrap:anywhere;white-space:pre-line}#pair div:first-line{font:italic 20px Georgia;color:#ffd9ad}#pair div:after{content:"";display:block;margin:9px auto 0;height:3px;width:88%;border-radius:9px;background:linear-gradient(90deg,#f7bca5 var(--p),#ffffff19 0)}
 #stage{background:radial-gradient(ellipse at 50% 65%,#bf657546,transparent 66%)}#cake{height:min(88vw,410px)}#title{overflow-wrap:anywhere}#hold.live{box-shadow:0 0 80px #fc78a7}
 #herwish:read-only{opacity:.9}details{border:1px solid #e8c78d33}button[hidden],[hidden]{display:none!important}
+</style><style>
+.nogl #hint:after{content:"Use the button below to celebrate"}
+.pastry{position:relative;width:min(78vw,310px);aspect-ratio:1.08;margin:auto;filter:drop-shadow(0 20px 22px #13081677)}
+.plate,.sponge,.icing{position:absolute;border-radius:50%}
+.plate{inset:60% 0 7%;background:radial-gradient(ellipse,#472538 50%,#b57865 58%,#fce7c1 67%,#ad6747 70%);box-shadow:0 7px #76463f}
+.sponge{inset:39% 10% 15%;border-radius:50%/29%;background:linear-gradient(95deg,#ac5060,#ffd5cd 35%,#f699a2 70%,#a74460);box-shadow:inset 0 -6px 0 #f7bc83;transition:.7s}
+.icing{inset:0 0 43%;background:radial-gradient(ellipse,#fff0d5,#ffc8ca 60%,#ffead8 63%);border:4px dotted #fffbdf;box-shadow:0 8px #ec989b,0 10px #c97579}
+.sponge i{position:absolute;bottom:70%;left:48%;width:5%;height:43%;border-radius:3px;background:repeating-linear-gradient(135deg,#fff1c5 0 6px,#e58a94 6px 12px);box-shadow:2px 4px 4px #69293845}
+.sponge i:first-of-type{left:26%;bottom:75%}.sponge i:last-of-type{left:69%;bottom:75%}
+[data-phase="1"] .sponge i:before{content:"";position:absolute;bottom:103%;left:-8%;width:115%;height:45%;background:radial-gradient(ellipse at bottom,#fffee3 25%,#ffab38 65%,#e25424);border-radius:90% 10% 60% 45%;box-shadow:0 0 22px 6px #ffbd5299;animation:tw .6s alternate infinite}
+.pastry:not([data-phase="0"]):not([data-phase="1"]) i{display:none}
+[data-phase="3"] .sponge b,[data-phase="4"] .sponge b,[data-phase="5"] .sponge b{position:absolute;inset:29% 24% 0 49%;background:#532337;clip-path:polygon(0 0,6% 40%,6% 100%,0 100%)}
+[data-phase="4"] .sponge b,[data-phase="5"] .sponge b{clip-path:polygon(0 0,100% 32%,100% 94%,0 100%)}
+[data-phase="5"] .sponge{transform:scale(.92)}
 </style></head>
 <body>
 <div id="nightSky" aria-hidden="true"></div>
@@ -225,7 +239,16 @@ dialog::backdrop{background:#0b0410e6;backdrop-filter:blur(8px)}
 <script>
 const Cake=(()=>{
 const cv=document.getElementById('cake'),gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});
-if(!gl){cv.parentNode.classList.add('nogl');const f=document.createElement('div');f.className='fallbackcake';f.textContent='🎂';cv.after(f);return{go:null,light(){f.textContent='🎂✨'},blow(){f.textContent='🎂'},arm(i,a,b){this.go=()=>{this.go=null;a();b()}},auto(){this.go&&this.go()},openSlice(d){f.textContent='🍰';d()},feed(d){f.textContent='💗';d()},restore(n){if(n===1)this.light();if(n>=4)this.openSlice(()=>{})},snap:()=>null,reset(){this.go=null;f.textContent='🎂'}}}
+if(!gl){
+ cv.parentNode.classList.add('nogl');
+ const f=document.createElement('div');f.className='pastry';f.setAttribute('role','img');f.setAttribute('aria-label','Rose and vanilla birthday cake');
+ f.innerHTML='<div class="plate"></div><div class="sponge"><div class="icing"></div><i></i><i></i><i></i><b></b></div>';
+ cv.after(f);
+ const paint=n=>f.dataset.phase=n;
+ paint(0);
+ return{go:null,light(){paint(1)},blow(){paint(2)},arm(i,a,b){this.go=()=>{this.go=null;paint(i+3);a();b()}},
+ auto(){this.go?.()},openSlice(d){paint(4);d()},feed(d){paint(5);d()},restore(n){paint(n)},snap:()=>null,reset(){this.go=null;paint(0)}}
+}
 const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);return p};
 const P=prog(`attribute vec3 p,n,c;uniform mat4 V,M;varying vec3 wp,wn,col,op;void main(){vec4 w=M*vec4(p,1.);wp=w.xyz;wn=mat3(M)*n;col=c;op=p;gl_Position=V*w;}`,
 `precision mediump float;varying vec3 wp,wn,col,op;uniform vec3 eye,L[3];uniform float lit,spec,shine,kind,alpha;
@@ -456,6 +479,11 @@ say('O U R   B I R T H D A Y   N I G H T',130,"600 28px 'DM Sans',sans-serif",'#
 say(r.date,188,"400 38px Fraunces,Georgia,serif",'#d9c3da');
 say(pair(r),310,"700 100px 'Dancing Script',cursive",'#ffffff');
 const src=shot||Cake.snap();if(src){const im=new Image();im.src=src;await im.decode();const w=Math.min(960,680*im.width/im.height);x.drawImage(im,540-w/2,310,w,w*im.height/im.width)}
+else{
+ x.fillStyle='#f4a4ad';x.fillRect(265,610,550,185);
+ for(const [cy,color] of [[795,'#f4a4ad'],[610,'#ffdecb']]){x.beginPath();x.ellipse(540,cy,275,85,0,0,Math.PI*2);x.fillStyle=color;x.fill()}
+ for(const cx of [430,540,650]){x.fillStyle='#fff0de';x.fillRect(cx-12,465,24,145);x.beginPath();x.ellipse(cx,420,16,35,.12,0,Math.PI*2);x.fillStyle='#ffc75e';x.fill()}
+}
 let y=1035;say('Miles apart, one cake',y,"600 46px Fraunces,Georgia,serif",'#ffc2d6');y+=80;
 for(const[l,lines]of blocks){say(l,y,"600 26px 'DM Sans',sans-serif",'#f0c97c');y+=50;for(const t of lines){say(t,y,BODY,'#fbf3f0');y+=50}y+=32}
 if(days>0)say(`${days} day${days>1?'s':''} until we meet 💞`,y+10,"600 36px 'DM Sans',sans-serif",'#ff8fb1');
